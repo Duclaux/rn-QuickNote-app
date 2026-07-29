@@ -1,7 +1,16 @@
+import NoteCard from "@/components/NoteCard";
 import SafeAreaView from "@/components/SafeAreaView";
 import { CATEGORY } from "@/utils/constant";
+import AntDesign from "@expo/vector-icons/AntDesign";
 import { useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import {
+  FlatList,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
 const HomeScreen = () => {
   const [searchText, setSearchText] = useState("");
@@ -60,6 +69,33 @@ const HomeScreen = () => {
             );
           })}
         </ScrollView>
+
+        <FlatList
+          data={[
+            {
+              id: "1",
+              title: "First Note",
+              category: "Personal",
+              description: "First Note Description for testingn",
+              date: "28/07/2026",
+            },
+            {
+              id: "2",
+              title: "Second Note",
+              category: "Work",
+              description: "Second Note Description for testingn",
+              date: "28/07/2026",
+            },
+          ]}
+          keyExtractor={(note) => note.id}
+          renderItem={({ item }) => <NoteCard note={item} />}
+          contentContainerStyle={{ paddingBottom: 100 }}
+          showsVerticalScrollIndicator={false}
+        />
+
+        <Pressable className="absolute bottom-4 right-5 bg-governor-bay p-5 rounded-3xl shadow-2xl">
+          <AntDesign name="plus" size={30} color="white" />
+        </Pressable>
       </View>
     </SafeAreaView>
   );
