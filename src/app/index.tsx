@@ -1,5 +1,6 @@
 import NoteCard from "@/components/NoteCard";
 import SafeAreaView from "@/components/SafeAreaView";
+import useNotesStore from "@/store/useNote";
 import { CATEGORY } from "@/utils/constant";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { useState } from "react";
@@ -15,6 +16,7 @@ import {
 const HomeScreen = () => {
   const [searchText, setSearchText] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
+  const { notes } = useNotesStore();
 
   const handleCategoryClick = (category: string) => {
     setSelectedCategory(category);
@@ -71,22 +73,7 @@ const HomeScreen = () => {
         </ScrollView>
 
         <FlatList
-          data={[
-            {
-              id: "1",
-              title: "First Note",
-              category: "Personal",
-              description: "First Note Description for testingn",
-              date: "28/07/2026",
-            },
-            {
-              id: "2",
-              title: "Second Note",
-              category: "Work",
-              description: "Second Note Description for testingn",
-              date: "28/07/2026",
-            },
-          ]}
+          data={notes}
           keyExtractor={(note) => note.id}
           renderItem={({ item }) => <NoteCard note={item} />}
           contentContainerStyle={{ paddingBottom: 100 }}

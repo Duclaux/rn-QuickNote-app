@@ -1,3 +1,4 @@
+import useNotesStore from "@/store/useNote";
 import { INote } from "@/types/app.types";
 import Entypo from "@expo/vector-icons/Entypo";
 import Feather from "@expo/vector-icons/Feather";
@@ -6,6 +7,8 @@ import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Pressable, Text, View } from "react-native";
 
 const NoteCard = ({ note }: { note: INote }) => {
+  const { deleteNote, markCompleted } = useNotesStore();
+
   return (
     <View className="border border-gray-300 mt-8 rounded-4xl p-8">
       <View className="flex-row justify-between">
@@ -20,7 +23,7 @@ const NoteCard = ({ note }: { note: INote }) => {
             className="text-governor-bay/60"
           />
         ) : (
-          <Pressable>
+          <Pressable onPress={() => markCompleted(note.id)}>
             <Entypo name="circle" size={24} className="text-gray-400" />
           </Pressable>
         )}
@@ -35,7 +38,7 @@ const NoteCard = ({ note }: { note: INote }) => {
           <Text className="text-gray-400 font-medium">{note.date}</Text>
         </View>
 
-        <Pressable>
+        <Pressable onPress={() => deleteNote(note.id)}>
           <MaterialIcons
             name="delete-outline"
             size={24}
