@@ -10,15 +10,15 @@ export const useNotesStore = create<INotesStore>((set, get) => ({
     }));
   },
 
-  deleteNote: (id) => {
+  deleteNote: (id: string) => {
     set((state) => ({
       notes: state.notes.filter((note) => note.id != id),
     }));
   },
 
-  markCompleted: (id) => {
+  markCompleted: (id: string) => {
     set((state) => ({
-      notes: state.notes.filter((note) =>
+      notes: state.notes.map((note) =>
         note.id === id ? { ...note, isCompleted: true } : note,
       ),
     }));

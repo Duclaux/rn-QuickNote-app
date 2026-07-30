@@ -3,7 +3,8 @@ import SafeAreaView from "@/components/SafeAreaView";
 import useNotesStore from "@/store/useNote";
 import { CATEGORY } from "@/utils/constant";
 import AntDesign from "@expo/vector-icons/AntDesign";
-import { useState } from "react";
+import { useRouter } from "expo-router";
+import { useMemo, useState } from "react";
 import {
   FlatList,
   Pressable,
@@ -14,12 +15,29 @@ import {
 } from "react-native";
 
 const HomeScreen = () => {
+  const router = useRouter();
   const [searchText, setSearchText] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const { notes } = useNotesStore();
 
+  const filteredNotes = useMemo(() => {
+    let result = notes;
+
+    if (selectedCategory) {
+      result = result.filter((note) => note.category === selectedCategory);
+    }
+
+    if (searchText.trim()) {
+      result = result.filter((note) =>
+        note.title.toLowerCase().includes(searchText.toLowerCase()),
+      );
+    }
+
+    return result;
+  }, [notes, selectedCategory, searchText]);
+
   const handleCategoryClick = (category: string) => {
-    setSelectedCategory(category);
+    setSelectedCategory((prev) => (prev === category ? "" : category));
   };
 
   return (
@@ -72,15 +90,29 @@ const HomeScreen = () => {
           })}
         </ScrollView>
 
-        <FlatList
-          data={notes}
-          keyExtractor={(note) => note.id}
-          renderItem={({ item }) => <NoteCard note={item} />}
-          contentContainerStyle={{ paddingBottom: 100 }}
-          showsVerticalScrollIndicator={false}
-        />
+        {filteredNotes.length === 0 ? (
+          <View className="w-full items-center justify-center mt-16">
+            <Text className="text-gray-400 font-medium text-2xl">
+              No notes yet
+            </Text>
+            <Text className="text-gray-500 text-lg mt-2">
+              Tap + to capture your first though
+            </Text>
+          </View>
+        ) : (
+          <FlatList
+            data={filteredNotes}
+            keyExtractor={(note) => note.id}
+            renderItem={({ item }) => <NoteCard note={item} />}
+            contentContainerStyle={{ paddingBottom: 100 }}
+            showsVerticalScrollIndicator={false}
+          />
+        )}
 
-        <Pressable className="absolute bottom-4 right-5 bg-governor-bay p-5 rounded-3xl shadow-2xl">
+        <Pressable
+          onPress={() => router.push("/add")}
+          className="absolute bottom-4 right-5 bg-governor-bay p-5 rounded-3xl shadow-2xl"
+        >
           <AntDesign name="plus" size={30} color="white" />
         </Pressable>
       </View>
